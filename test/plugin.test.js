@@ -146,7 +146,7 @@ describe("virtual card", () => {
         ["value", "status_text"],
         ["value", "weather"],
         ["value", "waste"],
-        ["value", "energy"],
+        ["value", "energy_summary"],
         ["value", "attention_count"],
         ["value", "details"],
       ],

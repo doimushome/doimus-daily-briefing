@@ -1,6 +1,6 @@
 {
   "name": "doimus-daily-briefing",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Local daily home briefing: weather, waste collection, presence, energy and attention items from other intelligences",
   "license": "MIT",
   "main": "index.js",

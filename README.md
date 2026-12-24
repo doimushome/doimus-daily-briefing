@@ -23,7 +23,7 @@ and never commands a device.
 - **Needs attention.** Pulls the open warnings from the other intelligence cards
   when they are installed: Maintenance (due items), House Rhythm (alerts),
   Battery Notes (low batteries) and Air Quality (poor / needs airing).
-- **Automation keys.** `alert`, `attention_count`, `weather`, `waste`, `energy`,
+- **Automation keys.** `alert`, `attention_count`, `weather`, `waste`, `energy_summary`,
   `energy_today`, `energy_yesterday`, `solar_today`, `people` and `details`.
 
 ## Setup
