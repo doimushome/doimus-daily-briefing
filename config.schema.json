@@ -1,0 +1,29 @@
+{
+  "schema": {
+    "type": "object",
+    "properties": {
+      "show_greeting": {
+        "type": "boolean",
+        "title": "Start with a time-of-day greeting",
+        "default": true,
+        "description": "Prefix the headline with Good morning / afternoon / evening."
+      },
+      "interval_seconds": {
+        "type": "integer",
+        "title": "Refresh interval (seconds)",
+        "default": 300,
+        "minimum": 30,
+        "maximum": 3600,
+        "advanced": true
+      },
+      "timezone": {
+        "type": "string",
+        "title": "Timezone",
+        "placeholder": "Europe/Rome",
+        "advanced": true,
+        "description": "IANA timezone used for the greeting and daily energy totals. Empty uses the hub's timezone."
+      }
+    },
+    "required": []
+  }
+}
