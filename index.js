@@ -164,10 +164,6 @@ function noteMirror(current, device) {
   return entry;
 }
 
-function labelFor(entry) {
-  return (entry && (entry.name || entry.id)) || "";
-}
-
 function greetingFor(hour, enabled) {
   if (!enabled) return "";
   if (hour >= 5 && hour < 12) return "Good morning";
@@ -291,8 +287,7 @@ function energyView(current, today) {
     today: todayKwh > 0 ? round2(todayKwh) : "",
     yesterday: yesterdayKwh > 0 ? round2(yesterdayKwh) : "",
     solar: solar !== null ? round2(solar) : "",
-    short: parts.join(", "),
-    line: parts.join(", "),
+    text: parts.join(", "),
   };
 }
 
@@ -328,7 +323,7 @@ function evaluate(current) {
   const people = peopleView(current);
   if (current.enabled) updateMeters(current, today);
   const energy = current.enabled ? energyView(current, today) : {
-    today: "", yesterday: "", solar: "", short: "", line: "",
+    today: "", yesterday: "", solar: "", text: "",
   };
   const attention = current.enabled ? attentionLines(current) : [];
 
@@ -336,7 +331,7 @@ function evaluate(current) {
   if (weather) lines.push(`Weather: ${weather.line}.`);
   if (waste.line) lines.push(`Waste: ${waste.line}.`);
   if (people) lines.push(`Home: ${people}.`);
-  if (energy.line) lines.push(`Energy: ${energy.line}.`);
+  if (energy.text) lines.push(`Energy: ${energy.text}.`);
   if (attention.length) {
     lines.push("Needs attention:");
     for (const line of attention) lines.push(`- ${line}`);
@@ -356,13 +351,13 @@ function evaluate(current) {
   else if (!bodyParts.length) statusText = greeting ? `${greeting} — no updates yet` : "No updates yet";
 
   const details = lines.join("\n") || "No weather, waste or energy data yet.";
-  const subtitle = subtitleFor(current, { statusText, attention });
+  const subtitle = statusText;
   const patch = {
     on: current.enabled,
     status_text: statusText,
     weather: weather ? weather.short : "",
     waste: waste.short,
-    energy_summary: energy.short,
+    energy_summary: energy.text,
     energy_today: energy.today,
     energy_yesterday: energy.yesterday,
     solar_today: energy.solar,
@@ -370,7 +365,6 @@ function evaluate(current) {
     attention_count: attention.length,
     alert: attention.length > 0,
     details,
-    briefing: details,
   };
   current.api.updateDeviceState(STATUS_ID, patch);
   if (subtitle !== current.subtitle) {
@@ -378,11 +372,6 @@ function evaluate(current) {
     current.api.registerDevice(statusDevice(patch, subtitle));
   }
   if (current.dirty) saveData(current);
-}
-
-function subtitleFor(current, view) {
-  if (!current.enabled) return "Paused — daily briefing is off";
-  return view.statusText;
 }
 
 function statusDevice(statePatch, subtitle) {
@@ -416,7 +405,6 @@ function initialState() {
     attention_count: 0,
     alert: false,
     details: "No weather, waste or energy data yet.",
-    briefing: "No weather, waste or energy data yet.",
   };
 }
 
@@ -529,9 +517,5 @@ function __tick() {
 function __setNow(fn) {
   clockOverride = fn || null;
 }
-function __status() {
-  if (!state) return null;
-  return { mirrored: state.mirror.size, enabled: state.enabled };
-}
 
-module.exports = { start, setConfig, stop, __tick, __setNow, __status };
+module.exports = { start, setConfig, stop, __tick, __setNow };
