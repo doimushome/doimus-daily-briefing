@@ -84,10 +84,6 @@ function num(value, fallback) {
   return Number.isFinite(n) ? n : fallback;
 }
 
-function clamp(n, lo, hi) {
-  return Math.min(hi, Math.max(lo, n));
-}
-
 function round1(n) {
   return Math.round(n * 10) / 10;
 }
@@ -136,7 +132,7 @@ function readConfig(raw) {
   const defaultTz = Intl.DateTimeFormat().resolvedOptions().timeZone;
   return {
     showGreeting: cfg.show_greeting !== false,
-    intervalMs: clamp(num(cfg.interval_seconds, 300), 30, 3600) * 1000,
+    intervalMs: Math.min(3600, Math.max(30, num(cfg.interval_seconds, 300))) * 1000,
     timezone: String(cfg.timezone || "").trim() || defaultTz,
   };
 }
@@ -182,7 +178,7 @@ function weatherView(current) {
   const rainChance = forecast ? num(forecast.state.rain_chance, null) : null;
   const short = [temp === null ? "" : `${round1(temp)}°C`, condition].filter(Boolean).join(", ");
   const parts = [];
-  if (temp !== null || condition) parts.push(`${temp !== null ? `${round1(temp)}°C` : ""}${condition ? `${temp !== null ? ", " : ""}${condition}` : ""}`);
+  if (short) parts.push(short);
   if (high !== null || low !== null) {
     parts.push(`high ${high === null ? "—" : `${round1(high)}°C`} / low ${low === null ? "—" : `${round1(low)}°C`}`);
   }
@@ -511,11 +507,8 @@ function stop() {
   if (state === current) state = null;
 }
 
-function __tick() {
-  evaluate(state);
-}
 function __setNow(fn) {
   clockOverride = fn || null;
 }
 
-module.exports = { start, setConfig, stop, __tick, __setNow };
+module.exports = { start, setConfig, stop, __setNow };
